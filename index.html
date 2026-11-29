@@ -85,6 +85,14 @@ label{cursor:pointer}
 .edrow.mod{background:var(--mod)}
 .edverb small{display:block;color:var(--muted);font-size:.85rem}
 #edList{margin-top:12px;max-height:480px;overflow:auto}
+/* ajuda */
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:10px}
+details summary{cursor:pointer;font-weight:700}
+details p,details ol,details ul{margin:8px 0}
+details li{margin:4px 0}
+pre.code{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:.82rem;line-height:1.4;max-height:340px;white-space:pre}
+.status{margin:12px 0 0;font-weight:600}
+input.nick{max-width:320px}
 @media (max-width:560px){ .line{grid-template-columns:1fr} .edrow{grid-template-columns:1fr} }
 @media (prefers-reduced-motion: reduce){ .progress > div{transition:none} }
 </style>
@@ -101,11 +109,16 @@ label{cursor:pointer}
 
   <!-- Intro for students arriving through a link -->
   <section id="intro" class="card hidden">
-    <h2>Preparat per a practicar?</h2>
+    <h2 id="introTitle">Preparat per a practicar?</h2>
     <p>El teu mestre ha triat <span class="count" id="introCount"></span> verbs per a esta ronda.</p>
+    <div id="nickBox" class="hidden" style="margin:14px 0">
+      <label for="nick"><b>El teu sobrenom</b></label>
+      <input type="text" id="nick" class="nick" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="p. ex. tigre_blau" style="margin-top:6px">
+      <p class="note">Escriu un sobrenom inventat. No hi posis el teu nom ni els teus cognoms.</p>
+    </div>
+    <p class="status hidden" id="introMsg" role="alert" style="color:var(--bad)"></p>
     <div class="row">
       <button class="primary" id="introStart">Començar</button>
-      <button id="introEdit">Canviar els verbs</button>
     </div>
   </section>
 
@@ -113,7 +126,10 @@ label{cursor:pointer}
   <section id="setup" class="card hidden">
     <div class="row" style="justify-content:space-between">
       <h2>Prepara la ronda</h2>
-      <button id="openEditor">Editar traduccions</button>
+      <div class="row">
+        <button id="openHelp">Ajuda</button>
+        <button id="openEditor">Editar traduccions</button>
+      </div>
     </div>
     <p class="muted">Marca els verbs que vols preguntar. Pots copiar l'enllaç de la ronda i passar-lo als alumnes.</p>
 
@@ -137,6 +153,13 @@ label{cursor:pointer}
         <legend>Opcions</legend>
         <label><input type="checkbox" id="optShuffle" checked> Barrejar l'ordre dels verbs</label>
       </fieldset>
+      <fieldset>
+        <legend>Resultats dels alumnes</legend>
+        <label><input type="checkbox" id="optCollect"> Demanar un sobrenom i recollir els resultats</label>
+        <label for="roundTitle" style="margin-top:6px"><span class="muted">Nom de la ronda (opcional)</span></label>
+        <input type="text" id="roundTitle" maxlength="40" placeholder="p. ex. Unit 3 · 5é A" aria-label="Nom de la ronda">
+        <p class="note" id="collectNote"></p>
+      </fieldset>
     </div>
 
     <div class="row" style="margin-top:14px">
@@ -152,10 +175,66 @@ label{cursor:pointer}
 
     <p style="margin:14px 0 0"><span class="count" id="selCount">0</span> verbs triats.</p>
     <div class="row" style="margin-top:12px">
-      <button class="primary" id="startBtn">Començar la ronda</button>
-      <button id="copyLink">Copiar l'enllaç de la ronda</button>
+      <button class="primary" id="copyLink">Copiar l'enllaç per als alumnes</button>
+      <button id="startBtn">Provar la ronda</button>
       <span class="muted" id="copyMsg"></span>
     </div>
+    <p class="note">Els alumnes que òbrin l'enllaç només veuen la ronda, sense esta pantalla de configuració. Tu hi tornes obrint l'adreça de la web sense res darrere.</p>
+  </section>
+
+  <!-- Help -->
+  <section id="help" class="card hidden">
+    <div class="row" style="justify-content:space-between">
+      <h2>Com funciona</h2>
+      <button id="helpBack">Tornar a la configuració</button>
+    </div>
+    <p class="muted">Esta pàgina només la veus tu. Els alumnes mai no hi arriben si entren amb l'enllaç de la ronda.</p>
+
+    <details open>
+      <summary>Preparar una ronda</summary>
+      <ol>
+        <li>Marca els verbs que vols preguntar: un a un, amb «Tots», o demana'n uns quants a l'atzar.</li>
+        <li>Tria la llengua del test (català, castellà o només anglés) i quina forma es dóna d'exemple: infinitiu, past simple, past participle, traducció o a l'atzar. La forma donada apareix al seu lloc i la resta de caselles queden en blanc.</li>
+        <li>Prem «Provar la ronda» per veure-la tu mateix, o «Copiar l'enllaç per als alumnes» per compartir-la.</li>
+      </ol>
+    </details>
+
+    <details>
+      <summary>Compartir l'enllaç amb els alumnes</summary>
+      <p>L'enllaç du dins els verbs, la llengua, la forma donada i les opcions que has triat. L'alumne l'obri i veu una pantalla d'inici amb el botó «Començar», sense cap accés a la configuració. Pots enganxar-lo a Aules, Classroom, Teams, a un correu o convertir-lo en un codi QR.</p>
+      <p>Cada ronda diferent necessita el seu propi enllaç; guarda'ls on vulgues. Si has triat molts verbs l'enllaç serà llarg, però funciona igual.</p>
+    </details>
+
+    <details>
+      <summary>Com es corregeix</summary>
+      <p>Les formes verbals accepten les variants vàlides, com <i>was / were</i> o <i>dreamed / dreamt</i>. A la traducció no es tenen en compte els accents ni la part reflexiva (<i>despertar-se</i> i <i>despertar</i> valen igual). L'alumne pot escriure diverses respostes separades per «/». Al final veu la puntuació i, verb per verb, què ha respost i què era correcte, i pot repetir només els verbs fallats.</p>
+    </details>
+
+    <details>
+      <summary>Editar les traduccions</summary>
+      <p>Amb «Editar traduccions» pots afegir o canviar les traduccions que dones per bones, en català i en castellà, separades per «/». Els canvis es guarden només en este navegador. Perquè els alumnes també els vegen, descarrega el fitxer <b>traduccions.json</b> i puja'l al repositori de GitHub, al costat d'<b>index.html</b>. Cada vegada que canvies alguna traducció has de tornar a pujar el fitxer.</p>
+    </details>
+
+    <details>
+      <summary>Recollir els resultats dels alumnes</summary>
+      <p>Si marques «Demanar un sobrenom i recollir els resultats», l'alumne escriu un sobrenom abans de començar i, quan acaba, el resultat s'envia a un full de càlcul de Google que és teu. Hi apareixen dues pestanyes: <b>Resultats</b> (una fila per alumne i intent, amb els encerts i el percentatge) i <b>Errades</b> (una fila per cada errada: verb, casella, resposta i resposta correcta), que et serveix per veure quins verbs fallen més.</p>
+      <p>Cal preparar-ho una sola vegada:</p>
+      <ol>
+        <li>Crea un full de càlcul nou a Google Drive.</li>
+        <li>Ves a <i>Extensions → Apps Script</i>, esborra el que hi haja i enganxa el codi de sota.</li>
+        <li>Prem <i>Implementar → Nova implementació → Aplicació web</i>. Executa-la com a «Jo» i dona accés a «Qualsevol persona». Autoritza els permisos que et demane.</li>
+        <li>Copia l'adreça de l'aplicació web (acaba en <code>/exec</code>) i enganxa-la a <code>resultsUrl</code>, dins del bloc PERSONALITZACIÓ del codi d'<b>index.html</b>. Torna a pujar el fitxer a GitHub.</li>
+      </ol>
+      <pre class="code" id="gsCode"></pre>
+      <div class="row"><button class="small" id="gsCopy">Copiar el codi</button><span class="muted" id="gsMsg"></span></div>
+      <p><b>Tingues en compte:</b> el sobrenom no ha de ser el nom real de l'alumne; consulta la política de protecció de dades del teu centre abans d'usar-ho amb famílies. L'adreça de l'aplicació queda visible en el codi de la pàgina, de manera que qualsevol persona que la trobe podria enviar-hi dades falses, i un alumne amb coneixements informàtics podria alterar el seu propi resultat. Per això val per a seguiment formatiu, no per a notes.</p>
+      <p>Si no connectes cap full de càlcul, els alumnes encara poden copiar el seu resultat des de l'última pantalla i enviar-te'l per Aules o Teams.</p>
+    </details>
+
+    <details>
+      <summary>Logo, títol i crèdits</summary>
+      <p>Estan al bloc PERSONALITZACIÓ, al començament del codi d'<b>index.html</b>. Allí també pots canviar el títol de la pàgina.</p>
+    </details>
   </section>
 
   <!-- Translation editor -->
@@ -202,9 +281,11 @@ label{cursor:pointer}
           <div class="muted" id="scoreSub"></div>
         </div>
       </div>
+      <p class="status hidden" id="sendStatus" role="status"></p>
       <div class="row" style="margin-top:16px">
         <button class="primary" id="retryErr">Repetir només els errors</button>
         <button id="again">Tornar a començar</button>
+        <button id="copyRes">Copiar el resultat</button>
         <button id="toSetup">Triar altres verbs</button>
       </div>
       <p style="margin:16px 0 0"><label><input type="checkbox" id="onlyErr"> Mostrar només els verbs amb errades</label></p>
@@ -232,7 +313,12 @@ const SITE = {
   // Crèdits del peu de pàgina. Pots usar HTML senzill, per exemple enllaços:
   //   'Fet per Albert · <a href="https://exemple.com">el meu web</a>'
   // Deixa-ho en blanc ("") per a no mostrar el peu.
-  credits: "Escriu ací els crèdits de la pàgina."
+  credits: "Escriu ací els crèdits de la pàgina.",
+
+  // Adreça de l'aplicació web de Google Apps Script que rep els resultats
+  // (vegeu «Ajuda → Recollir els resultats dels alumnes»). En blanc = no s'envia res.
+  // Exemple: "https://script.google.com/macros/s/XXXXXXXX/exec"
+  resultsUrl: ""
 };
 
 /* ---------- Dades: infinitiu|past simple|past participle|català|castellà (alternatives amb "/") ---------- */
@@ -403,7 +489,7 @@ const LS_KEY = "irregular-verbs-traduccions-v1";
 
 /* ---------- Utilitats ---------- */
 const $ = id => document.getElementById(id);
-const SCREENS = ["intro","setup","editor","quiz","results"];
+const SCREENS = ["intro","setup","help","editor","quiz","results"];
 const show = id => SCREENS.forEach(s=>$(s).classList.toggle("hidden", s!==id));
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 const normForm = s => s.toLowerCase().trim().replace(/[’`]/g,"'").replace(/\s+/g," ");
@@ -468,8 +554,12 @@ async function loadTR(){
 
 /* ---------- Estat ---------- */
 let selected = new Set();
-let cfg = {cue:"inf", lang:"ca", shuffle:true};
+let cfg = {cue:"inf", lang:"ca", shuffle:true, collect:false, title:""};
 let queue = [], idx = 0, answers = [];
+let fromLink = false;          // true quan l'alumne ha entrat amb l'enllaç de la ronda
+let nick = "", roundKind = "ronda";
+const NICK_KEY = "irregular-verbs-sobrenom";
+const cleanNick = s => s.replace(/[^\p{L}\p{N} _.\-]/gu,"").replace(/\s+/g," ").trim().slice(0,20);
 
 /* ---------- Etiquetes i pistes ---------- */
 function fieldLabel(f){
@@ -523,12 +613,22 @@ function readCfg(){
   cfg.cue = document.querySelector('input[name=cue]:checked').value;
   if(cfg.lang==="en" && cfg.cue==="tr") cfg.cue = "inf";
   cfg.shuffle = $("optShuffle").checked;
+  cfg.collect = $("optCollect").checked;
+  cfg.title = $("roundTitle").value.trim().slice(0,40);
 }
 function writeCfg(){
   document.querySelector(`input[name=lang][value=${cfg.lang}]`).checked = true;
   document.querySelector(`input[name=cue][value=${cfg.cue}]`).checked = true;
   $("optShuffle").checked = cfg.shuffle;
+  $("optCollect").checked = cfg.collect;
+  $("roundTitle").value = cfg.title;
   syncOptions();
+  updateCollectNote();
+}
+function updateCollectNote(){
+  $("collectNote").textContent = SITE.resultsUrl
+    ? "Connectat: els resultats s'enviaran al teu full de càlcul."
+    : "Encara no has connectat cap full de càlcul (vegeu Ajuda). Els alumnes podran copiar el seu resultat, però no s'enviarà enlloc.";
 }
 function buildLink(){
   readCfg();
@@ -537,6 +637,8 @@ function buildLink(){
   p.set("c",cfg.cue);
   p.set("l",cfg.lang);
   p.set("s",cfg.shuffle?1:0);
+  if(cfg.collect) p.set("n",1);
+  if(cfg.title) p.set("t",cfg.title);
   return location.origin + location.pathname + "?" + p.toString();
 }
 $("copyLink").onclick = async ()=>{
@@ -623,7 +725,8 @@ function plan(v){
   else if(!all.includes(cue)) cue = "inf";
   return {v, cue, all, fields: all.filter(f=>f!==cue)};
 }
-function startRound(list){
+function startRound(list, kind="ronda"){
+  roundKind = kind;
   const verbs = list.map(k=>BY[k]).filter(Boolean);
   queue = (cfg.shuffle ? shuffle(verbs) : verbs).map(plan);
   idx = 0; answers = [];
@@ -682,10 +785,53 @@ function finish(){
   $("scoreSub").textContent = pct===100 ? "Perfecte, ni una errada!" : `${pct}% d'encerts. Revisa a sota les errades.`;
   $("retryErr").classList.toggle("hidden", perfect===rows.length);
   $("onlyErr").checked = perfect<rows.length;
+  $("toSetup").classList.toggle("hidden", fromLink);
   renderReview();
   show("results");
   window.scrollTo(0,0);
+  window._summary = {ok, total, pct};
+  sendResult();
 }
+
+/* ---------- Enviament i còpia del resultat ---------- */
+function resultText(){
+  const {ok,total,pct} = window._summary;
+  const head = ["Verbs irregulars", cfg.title, nick].filter(Boolean).join(" · ");
+  const errs = [];
+  window._rows.forEach(r=>r.lines.filter(l=>!l.c).forEach(l=>
+    errs.push(`- ${r.v.inf} (${fieldLabel(l.f)}): ${l.given || "(en blanc)"} → ${l.right}`)));
+  return `${head}\nEncerts: ${ok}/${total} (${pct}%)` + (errs.length ? `\nErrades:\n${errs.join("\n")}` : "");
+}
+async function sendResult(){
+  const st = $("sendStatus");
+  if(!(fromLink && cfg.collect && nick)){ st.classList.add("hidden"); return; }
+  st.classList.remove("hidden");
+  if(!SITE.resultsUrl){
+    st.textContent = "Esta ronda no té connexió per a enviar resultats. Copia el teu resultat i envia'l al teu mestre.";
+    return;
+  }
+  st.textContent = "Enviant el resultat…";
+  const errors = [];
+  window._rows.forEach(r=>r.lines.filter(l=>!l.c).forEach(l=>
+    errors.push({verb:r.v.inf, field:fieldLabel(l.f), given:l.given, right:l.right})));
+  const payload = {
+    id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now())+Math.random().toString(36).slice(2),
+    round: cfg.title || "", nick, kind: roundKind,
+    ok: window._summary.ok, total: window._summary.total, errors
+  };
+  try{
+    const r = await fetch(SITE.resultsUrl, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)});
+    const j = await r.json();
+    st.textContent = j && j.ok ? "Resultat enviat al mestre. ✓" : "No s'ha pogut confirmar l'enviament. Copia el resultat i envia'l al teu mestre.";
+  }catch(e){
+    st.textContent = "No s'ha pogut confirmar l'enviament. Copia el resultat i envia'l al teu mestre.";
+  }
+}
+$("copyRes").onclick = async ()=>{
+  const t = resultText();
+  try{ await navigator.clipboard.writeText(t); $("copyRes").textContent = "Resultat copiat ✓"; setTimeout(()=>$("copyRes").textContent="Copiar el resultat",2000); }
+  catch{ prompt("Copia el resultat:", t); }
+};
 function renderReview(){
   const only = $("onlyErr").checked;
   $("review").innerHTML = window._rows.filter(r=>!only || !r.all).map(r=>{
@@ -697,18 +843,76 @@ function renderReview(){
   }).join("") || `<div class="card muted">No hi ha errades per mostrar.</div>`;
 }
 $("onlyErr").onchange = renderReview;
-$("retryErr").onclick = ()=>startRound(window._rows.filter(r=>!r.all).map(r=>r.v.inf));
-$("again").onclick = ()=>startRound(window._rows.map(r=>r.v.inf));
+$("retryErr").onclick = ()=>startRound(window._rows.filter(r=>!r.all).map(r=>r.v.inf), "repàs");
+$("again").onclick = ()=>startRound(window._rows.map(r=>r.v.inf), "ronda");
 $("toSetup").onclick = ()=>{ writeCfg(); renderGrid(); show("setup"); };
 
-/* ---------- Inici ---------- */
-let fromLink = false;
-function goStart(){
-  if(fromLink){ $("introCount").textContent = selected.size; show("intro"); }
-  else { writeCfg(); renderGrid(); show("setup"); }
+/* ---------- Ajuda ---------- */
+const APPS_SCRIPT = `// Enganxa este codi a Extensions > Apps Script d'un full de càlcul de Google.
+function safe(v) {
+  v = String(v == null ? "" : v);
+  return /^[=+\\-@]/.test(v) ? "'" + v : v;   // evita que una resposta es note com a fórmula
 }
-$("introStart").onclick = ()=>startRound([...selected]);
-$("introEdit").onclick = ()=>{ writeCfg(); renderGrid(); show("setup"); };
+
+function doPost(e) {
+  var data = JSON.parse(e.postData.contents);
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var res = ss.getSheetByName("Resultats") || ss.insertSheet("Resultats");
+  var err = ss.getSheetByName("Errades") || ss.insertSheet("Errades");
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    if (res.getLastRow() === 0) res.appendRow(["Data","Ronda","Sobrenom","Tipus","Encerts","Total","Percentatge","ID"]);
+    if (err.getLastRow() === 0) err.appendRow(["Data","Ronda","Sobrenom","Verb","Casella","Resposta","Correcta"]);
+    var last = res.getLastRow();
+    var ids = last > 1 ? res.getRange(2, 8, last - 1, 1).getValues().map(function (r) { return r[0]; }) : [];
+    if (ids.indexOf(data.id) === -1) {
+      var now = new Date();
+      var total = Number(data.total) || 0, ok = Number(data.ok) || 0;
+      res.appendRow([now, safe(data.round), safe(data.nick), safe(data.kind), ok, total,
+                     total ? Math.round(100 * ok / total) : 0, safe(data.id)]);
+      (data.errors || []).forEach(function (x) {
+        err.appendRow([now, safe(data.round), safe(data.nick), safe(x.verb), safe(x.field), safe(x.given), safe(x.right)]);
+      });
+    }
+  } finally {
+    lock.releaseLock();
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+$("gsCode").textContent = APPS_SCRIPT;
+$("gsCopy").onclick = async ()=>{
+  try{ await navigator.clipboard.writeText(APPS_SCRIPT); $("gsMsg").textContent = "Codi copiat."; }
+  catch{ $("gsMsg").textContent = "Selecciona el codi i copia'l a mà."; }
+};
+$("openHelp").onclick = ()=>{ show("help"); window.scrollTo(0,0); };
+$("helpBack").onclick = ()=>{ renderGrid(); show("setup"); };
+
+/* ---------- Inici ---------- */
+function goStart(){
+  if(fromLink){
+    $("introTitle").textContent = cfg.title || "Preparat per a practicar?";
+    $("introCount").textContent = selected.size;
+    const need = cfg.collect;
+    $("nickBox").classList.toggle("hidden", !need);
+    if(need){ try{ $("nick").value = localStorage.getItem(NICK_KEY) || ""; }catch(e){} }
+    $("introMsg").classList.add("hidden");
+    show("intro");
+  } else { writeCfg(); renderGrid(); show("setup"); }
+}
+$("introStart").onclick = ()=>{
+  if(cfg.collect){
+    nick = cleanNick($("nick").value);
+    if(!nick){
+      const m = $("introMsg"); m.textContent = "Escriu un sobrenom per a poder començar."; m.classList.remove("hidden");
+      $("nick").focus(); return;
+    }
+    try{ localStorage.setItem(NICK_KEY, nick); }catch(e){}
+  } else nick = "";
+  startRound([...selected]);
+};
+$("nick").addEventListener("keydown",e=>{ if(e.key==="Enter") $("introStart").click(); });
 
 (async function init(){
   await loadTR();
@@ -720,8 +924,11 @@ $("introEdit").onclick = ()=>{ writeCfg(); renderGrid(); show("setup"); };
     cfg.cue = ["inf","past","pp","tr","rnd"].includes(p.get("c")) ? p.get("c") : "inf";
     cfg.lang = ["ca","es","en"].includes(p.get("l")) ? p.get("l") : "ca";
     cfg.shuffle = p.get("s")!=="0";
+    cfg.collect = p.get("n")==="1";
+    cfg.title = (p.get("t")||"").slice(0,40);
     if(cfg.lang==="en" && cfg.cue==="tr") cfg.cue="inf";
   }
+  updateCollectNote();
   goStart();
 })();
 </script>
