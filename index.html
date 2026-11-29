@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irregular Verbs · Pràctica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f6fb; --surface:#ffffff; --ink:#1b2a41; --muted:#5d6b82; --line:#d6deea;
+  --brand:#2f5bd8; --brand-ink:#ffffff; --ok:#1c7c4a; --ok-bg:#e1f4ea; --bad:#b3261e; --bad-bg:#fbe5e3;
+  --chip:#eaf0fb;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10151f; --surface:#182030; --ink:#e8eef9; --muted:#9aa8c0; --line:#2c3850;
+    --brand:#7ea2ff; --brand-ink:#0d1526; --ok:#6fd49b; --ok-bg:#16352a; --bad:#ff958d; --bad-bg:#3b1d1b;
+    --chip:#202b42;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-size:17px;line-height:1.5;min-height:100vh}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;margin:0;line-height:1.15}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+header.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+header.top h1{font-size:2rem;font-weight:800}
+header.top p{margin:0;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card + .card{margin-top:16px}
+.hidden{display:none !important}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;font-weight:600}
+button:hover{border-color:var(--brand)}
+button.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:700;padding:12px 24px;font-size:1.05rem}
+button.small{padding:5px 11px;font-size:.9rem}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+input[type=number]{width:90px}
+label{cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0 4px}
+.opts fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0}
+.opts legend{font-weight:700;padding:0 6px}
+.opts label{display:block;padding:3px 0}
+.verbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-top:12px;max-height:380px;overflow:auto;padding:4px}
+.verbgrid label{display:flex;align-items:center;gap:7px;background:var(--chip);border:1.5px solid transparent;border-radius:9px;padding:6px 10px}
+.verbgrid label:has(input:checked){border-color:var(--brand);background:var(--surface)}
+.verbgrid input{accent-color:var(--brand);width:17px;height:17px;margin:0}
+.count{font-weight:700}
+/* quiz */
+.progress{height:8px;background:var(--chip);border-radius:6px;overflow:hidden;margin-bottom:6px}
+.progress > div{height:100%;background:var(--brand);transition:width .25s}
+.cue{font-family:'Fraunces',serif;font-size:2.6rem;font-weight:800;margin:14px 0 4px;word-break:break-word}
+.cue-label{color:var(--muted);margin:0 0 18px}
+.fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.fields label span{display:block;font-weight:700;margin-bottom:4px}
+.actions{display:flex;justify-content:space-between;margin-top:20px;gap:10px;flex-wrap:wrap}
+/* results */
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.score .big{font-family:'Fraunces',serif;font-size:3rem;font-weight:800}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:var(--surface)}
+.vcard.allok{opacity:.8}
+.vcard h3{font-size:1.2rem;margin-bottom:6px}
+.vcard h3 small{font-family:'Nunito',sans-serif;font-weight:600;color:var(--muted);font-size:.9rem}
+.line{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;padding:4px 8px;border-radius:8px;margin-top:4px}
+.line.ok{background:var(--ok-bg)}
+.line.bad{background:var(--bad-bg)}
+.line b{font-weight:700}
+.line .mark{font-weight:800}
+.line.ok .mark{color:var(--ok)}
+.line.bad .mark{color:var(--bad)}
+.wrong{text-decoration:line-through;opacity:.85}
+@media (max-width:520px){ .line{grid-template-columns:1fr} .cue{font-size:2.1rem} }
+@media (prefers-reduced-motion: reduce){ .progress > div{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Irregular verbs</h1>
+    <p id="topnote">Infinitive · Past simple · Past participle</p>
+  </header>
+
+  <!-- Intro for students arriving through a link -->
+  <section id="intro" class="card hidden">
+    <h2>Preparat per a practicar?</h2>
+    <p>El teu mestre ha triat <span class="count" id="introCount"></span> verbs per a esta ronda.</p>
+    <div class="row">
+      <button class="primary" id="introStart">Començar</button>
+      <button id="introEdit">Canviar els verbs</button>
+    </div>
+  </section>
+
+  <!-- Teacher setup -->
+  <section id="setup" class="card hidden">
+    <h2>Prepara la ronda</h2>
+    <p class="muted">Marca els verbs que vols preguntar. Pots copiar l'enllaç de la ronda i passar-lo als alumnes.</p>
+
+    <div class="opts">
+      <fieldset>
+        <legend>Què veu l'alumne</legend>
+        <label><input type="radio" name="cue" value="inf" checked> L'infinitiu (respon past simple, past participle i traducció)</label>
+        <label><input type="radio" name="cue" value="tr"> La traducció (respon infinitiu, past simple i past participle)</label>
+        <label><input type="radio" name="cue" value="rnd"> A l'atzar: cada verb comença per una forma diferent (infinitiu, past simple, past participle o traducció) i es respon la resta</label>
+      </fieldset>
+      <fieldset>
+        <legend>Opcions</legend>
+        <label><input type="checkbox" id="optTr" checked> Preguntar la traducció</label>
+        <label><input type="checkbox" id="optShuffle" checked> Barrejar l'ordre dels verbs</label>
+      </fieldset>
+    </div>
+
+    <div class="row" style="margin-top:14px">
+      <input type="text" id="search" placeholder="Busca un verb…" style="max-width:240px" aria-label="Buscar verb">
+      <button class="small" id="selAll">Tots</button>
+      <button class="small" id="selNone">Cap</button>
+      <span class="muted">Aleatoris:</span>
+      <input type="number" id="randN" min="1" value="10" aria-label="Nombre de verbs aleatoris">
+      <button class="small" id="selRand">Triar</button>
+    </div>
+
+    <div class="verbgrid" id="verbgrid"></div>
+
+    <p style="margin:14px 0 0"><span class="count" id="selCount">0</span> verbs triats.</p>
+    <div class="row" style="margin-top:12px">
+      <button class="primary" id="startBtn">Començar la ronda</button>
+      <button id="copyLink">Copiar l'enllaç de la ronda</button>
+      <span class="muted" id="copyMsg"></span>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="card hidden">
+    <div class="progress"><div id="bar"></div></div>
+    <div class="muted" id="progText"></div>
+    <div class="cue" id="cue"></div>
+    <p class="cue-label" id="cueLabel"></p>
+    <div class="fields" id="fields"></div>
+    <div class="actions">
+      <button id="quitBtn">Abandonar</button>
+      <button class="primary" id="nextBtn">Següent</button>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="results" class="hidden">
+    <div class="card">
+      <div class="score">
+        <div class="big" id="scoreBig"></div>
+        <div>
+          <div id="scoreText"></div>
+          <div class="muted" id="scoreSub"></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <button class="primary" id="retryErr">Repetir només els errors</button>
+        <button id="again">Tornar a començar</button>
+        <button id="toSetup">Triar altres verbs</button>
+      </div>
+      <p style="margin:16px 0 0"><label><input type="checkbox" id="onlyErr"> Mostrar només els verbs amb errades</label></p>
+    </div>
+    <div id="review"></div>
+  </section>
+</div>
+
+<script>
+/* ---------- Dades: infinitiu|past simple|past participle|traducció (alternatives amb "/") ---------- */
+const RAW = `
+be|was/were|been|ser/estar
+beat|beat|beaten|colpejar/guanyar/batre
+become|became|become|convertir-se/fer-se/esdevindre
+begin|began|begun|començar/escomençar
+bite|bit|bitten|mossegar
+blow|blew|blown|bufar
+break|broke|broken|trencar
+bring|brought|brought|portar/dur
+build|built|built|construir
+buy|bought|bought|comprar
+catch|caught|caught|agafar/atrapar
+choose|chose|chosen|triar/escollir
+come|came|come|vindre/venir
+cost|cost|cost|costar
+cut|cut|cut|tallar
+do|did|done|fer
+draw|drew|drawn|dibuixar
+dream|dreamed/dreamt|dreamed/dreamt|somiar
+drink|drank|drunk|beure
+drive|drove|driven|conduir
+eat|ate|eaten|menjar
+fall|fell|fallen|caure
+feed|fed|fed|alimentar/donar de menjar
+feel|felt|felt|sentir
+fight|fought|fought|lluitar/barallar-se
+find|found|found|trobar
+fly|flew|flown|volar
+forget|forgot|forgotten|oblidar
+forgive|forgave|forgiven|perdonar
+freeze|froze|frozen|congelar/gelar
+get|got|got/gotten|aconseguir/obtindre/arribar
+give|gave|given|donar
+go|went|gone/been|anar
+grow|grew|grown|créixer
+hang|hung|hung|penjar
+have|had|had|tindre/haver
+hear|heard|heard|sentir/oir/escoltar
+hide|hid|hidden|amagar
+hit|hit|hit|pegar/colpejar
+hold|held|held|sostindre/agafar
+hurt|hurt|hurt|fer mal/ferir
+keep|kept|kept|guardar/mantindre
+know|knew|known|saber/conéixer
+lead|led|led|dirigir/guiar/portar
+learn|learned/learnt|learned/learnt|aprendre
+leave|left|left|deixar/eixir/marxar
+lend|lent|lent|deixar/prestar
+let|let|let|deixar/permetre
+lie|lay|lain|jaure/estirar-se
+light|lit|lit|encendre/il·luminar
+lose|lost|lost|perdre
+make|made|made|fer/fabricar
+mean|meant|meant|significar/voler dir
+meet|met|met|conéixer/trobar-se
+pay|paid|paid|pagar
+put|put|put|ficar/posar
+read|read|read|llegir
+ride|rode|ridden|muntar/anar en
+ring|rang|rung|sonar/telefonar
+rise|rose|risen|alçar-se/pujar/eixir
+run|ran|run|córrer
+say|said|said|dir
+see|saw|seen|veure
+sell|sold|sold|vendre
+send|sent|sent|enviar/manar
+set|set|set|ficar/posar
+shake|shook|shaken|sacsejar/remoure
+shine|shone|shone|brillar
+shoot|shot|shot|disparar
+show|showed|shown|mostrar/ensenyar
+shut|shut|shut|tancar
+sing|sang|sung|cantar
+sink|sank|sunk|enfonsar-se/enfonsar
+sit|sat|sat|asseure's/seure
+sleep|slept|slept|dormir
+smell|smelled/smelt|smelled/smelt|olorar/fer olor
+speak|spoke|spoken|parlar
+spend|spent|spent|gastar/passar
+stand|stood|stood|estar dret/aguantar
+steal|stole|stolen|furtar/robar
+swim|swam|swum|nadar
+take|took|taken|prendre/agafar
+teach|taught|taught|ensenyar
+tear|tore|torn|esquinçar/trencar
+tell|told|told|dir/contar
+think|thought|thought|pensar
+throw|threw|thrown|llançar/tirar
+understand|understood|understood|entendre/comprendre
+wake|woke|woken|despertar-se/despertar
+wear|wore|worn|portar posat/vestir
+win|won|won|guanyar
+write|wrote|written|escriure
+arise|arose|arisen|sorgir/aparéixer/presentar-se
+awake|awoke|awoken|despertar-se/despertar
+bear|bore|borne/born|suportar/aguantar/parir
+bend|bent|bent|doblegar/doblar/corbar
+bet|bet|bet|apostar
+bid|bid|bid|oferir/licitar
+bind|bound|bound|lligar/unir
+bleed|bled|bled|sagnar
+breed|bred|bred|criar/reproduir-se
+broadcast|broadcast|broadcast|emetre/retransmetre
+burn|burned/burnt|burned/burnt|cremar/abrasar
+burst|burst|burst|rebentar
+cast|cast|cast|llançar/repartir
+cling|clung|clung|aferrar-se/agafar-se
+creep|crept|crept|arrossegar-se/reptar/lliscar
+deal|dealt|dealt|tractar/repartir/negociar
+dig|dug|dug|cavar
+dive|dived/dove|dived|bussejar/capbussar-se
+flee|fled|fled|fugir
+fling|flung|flung|llançar/tirar
+forbid|forbade|forbidden|prohibir
+forecast|forecast|forecast|pronosticar/preveure
+foresee|foresaw|foreseen|preveure
+grind|ground|ground|moldre/triturar
+kneel|knelt/kneeled|knelt/kneeled|agenollar-se
+lay|laid|laid|posar/ficar/pondre
+leap|leaped/leapt|leaped/leapt|botar/saltar
+mistake|mistook|mistaken|confondre/equivocar-se
+overcome|overcame|overcome|superar/vèncer
+overtake|overtook|overtaken|avançar/superar
+quit|quit|quit|deixar/abandonar
+seek|sought|sought|buscar/cercar
+sew|sewed|sewn/sewed|cosir
+shed|shed|shed|vessar/perdre/llevar
+shrink|shrank/shrunk|shrunk|encongir-se/encongir
+slide|slid|slid|lliscar/relliscar
+sow|sowed|sown/sowed|sembrar
+speed|sped/speeded|sped/speeded|accelerar/anar a tota velocitat
+spell|spelled/spelt|spelled/spelt|lletrejar/deletrejar
+spill|spilled/spilt|spilled/spilt|vessar/escampar
+spin|spun|spun|girar/filar
+spit|spat|spat|escopir
+split|split|split|dividir/partir
+spread|spread|spread|escampar/estendre/propagar
+spring|sprang|sprung|botar/brollar
+stick|stuck|stuck|apegar/enganxar/clavar
+sting|stung|stung|picar
+stink|stank|stunk|pudir
+strike|struck|struck|colpejar/atacar/fer vaga
+swear|swore|sworn|jurar
+sweep|swept|swept|escombrar
+swell|swelled|swollen/swelled|inflar-se/inflar
+swing|swung|swung|gronxar-se/balancejar
+tread|trod|trodden|trepitjar
+undergo|underwent|undergone|sotmetre's/patir
+undo|undid|undone|desfer
+upset|upset|upset|disgustar/molestar
+weave|wove|woven|teixir
+weep|wept|wept|plorar
+wind|wound|wound|donar corda/enrotllar
+withdraw|withdrew|withdrawn|retirar/retirar-se
+withstand|withstood|withstood|resistir/aguantar
+wring|wrung|wrung|torçar/escórrer
+`.trim().split("\n").map(l=>{
+  const [inf,past,pp,tr]=l.split("|");
+  return {inf, past:past.split("/"), pp:pp.split("/"), tr:tr.split("/")};
+}).sort((a,b)=>a.inf.localeCompare(b.inf));
+const BY = Object.fromEntries(RAW.map(v=>[v.inf,v]));
+
+/* ---------- Utilitats ---------- */
+const $ = id => document.getElementById(id);
+const show = id => ["intro","setup","quiz","results"].forEach(s=>$(s).classList.toggle("hidden", s!==id));
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const normForm = s => s.toLowerCase().trim().replace(/[’`]/g,"'").replace(/\s+/g," ");
+const normTr = s => normForm(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/(?:-|')\s*\w+$/,"").replace(/^(?:to|a)\s+/,"");
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function isCorrect(field, answer, v){
+  const norm = field==="tr" ? normTr : normForm;
+  const alts = (field==="tr" ? v.tr : field==="inf" ? [v.inf] : v[field]).map(norm);
+  const parts = answer.split(/[\/,;]/).map(norm).filter(Boolean);
+  return parts.length>0 && parts.every(p=>alts.includes(p));
+}
+const showCorrect = (field,v) => field==="inf" ? v.inf : v[field].join(" / ");
+
+const FIELD_LABEL = {inf:"Infinitive", past:"Past simple", pp:"Past participle", tr:"Traducció"};
+
+/* ---------- Estat ---------- */
+let selected = new Set();
+let cfg = {cue:"inf", askTr:true, shuffle:true};
+let queue = [], idx = 0, answers = [];
+
+/* ---------- Configuració (mestre) ---------- */
+function renderGrid(){
+  const q = $("search").value.trim().toLowerCase();
+  $("verbgrid").innerHTML = RAW
+    .filter(v=>!q || v.inf.includes(q) || v.tr.some(t=>t.toLowerCase().includes(q)))
+    .map(v=>`<label><input type="checkbox" value="${v.inf}" ${selected.has(v.inf)?"checked":""}> ${v.inf}</label>`).join("");
+  updateCount();
+}
+function updateCount(){ $("selCount").textContent = selected.size; }
+$("verbgrid").addEventListener("change",e=>{
+  if(e.target.type!=="checkbox") return;
+  e.target.checked ? selected.add(e.target.value) : selected.delete(e.target.value);
+  updateCount();
+});
+$("search").addEventListener("input",renderGrid);
+$("selAll").onclick = ()=>{ RAW.forEach(v=>selected.add(v.inf)); renderGrid(); };
+$("selNone").onclick = ()=>{ selected.clear(); renderGrid(); };
+$("selRand").onclick = ()=>{
+  const n = Math.max(1, Math.min(RAW.length, parseInt($("randN").value)||10));
+  selected = new Set(shuffle(RAW).slice(0,n).map(v=>v.inf));
+  renderGrid();
+};
+function readCfg(){
+  cfg.cue = document.querySelector('input[name=cue]:checked').value;
+  cfg.askTr = $("optTr").checked;
+  cfg.shuffle = $("optShuffle").checked;
+}
+function writeCfg(){
+  document.querySelector(`input[name=cue][value=${cfg.cue}]`).checked = true;
+  $("optTr").checked = cfg.askTr;
+  $("optShuffle").checked = cfg.shuffle;
+}
+function buildLink(){
+  readCfg();
+  const p = new URLSearchParams();
+  p.set("v",[...selected].join(","));
+  p.set("c",cfg.cue);
+  p.set("t",cfg.askTr?1:0);
+  p.set("s",cfg.shuffle?1:0);
+  return location.origin + location.pathname + "?" + p.toString();
+}
+$("copyLink").onclick = async ()=>{
+  if(!selected.size){ $("copyMsg").textContent="Tria algun verb primer."; return; }
+  const link = buildLink();
+  try{ await navigator.clipboard.writeText(link); $("copyMsg").textContent="Enllaç copiat."; }
+  catch{ prompt("Copia l'enllaç:", link); }
+};
+$("startBtn").onclick = ()=>{
+  if(!selected.size){ $("copyMsg").textContent="Tria algun verb primer."; return; }
+  readCfg();
+  startRound([...selected]);
+};
+
+/* ---------- Ronda ---------- */
+function cueText(v,cue){
+  return {
+    inf:[v.inf,"Infinitive"],
+    past:[v.past.join(" / "),"Past simple"],
+    pp:[v.pp.join(" / "),"Past participle"],
+    tr:[v.tr[0],"Traducció"]
+  }[cue];
+}
+function plan(v){
+  let cue = cfg.cue;
+  if(cue==="rnd"){
+    const opts = cfg.askTr ? ["inf","past","pp","tr"] : ["inf","past","pp"];
+    cue = opts[Math.floor(Math.random()*opts.length)];
+  }
+  const fields = (cfg.askTr ? ["inf","past","pp","tr"] : ["inf","past","pp"]).filter(f=>f!==cue);
+  return {v, cue, fields};
+}
+function startRound(list){
+  const verbs = list.map(k=>BY[k]).filter(Boolean);
+  queue = (cfg.shuffle ? shuffle(verbs) : verbs).map(plan);
+  idx = 0; answers = [];
+  show("quiz");
+  renderQuestion();
+}
+function renderQuestion(){
+  const q = queue[idx];
+  $("bar").style.width = (idx/queue.length*100)+"%";
+  $("progText").textContent = `Verb ${idx+1} de ${queue.length}`;
+  const [txt,label] = cueText(q.v,q.cue);
+  $("cue").textContent = txt; $("cueLabel").textContent = label;
+  $("fields").innerHTML = q.fields.map(f=>
+    `<label><span>${FIELD_LABEL[f]}</span><input type="text" data-f="${f}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>`
+  ).join("");
+  $("nextBtn").textContent = idx===queue.length-1 ? "Acabar" : "Següent";
+  $("fields").querySelector("input").focus();
+}
+function submitQuestion(){
+  const q = queue[idx];
+  const given = {};
+  $("fields").querySelectorAll("input").forEach(i=>given[i.dataset.f]=i.value);
+  answers.push({v:q.v, cue:q.cue, fields:q.fields, given});
+  idx++;
+  if(idx>=queue.length) finish(); else renderQuestion();
+}
+$("nextBtn").onclick = submitQuestion;
+$("fields").addEventListener("keydown",e=>{
+  if(e.key!=="Enter") return;
+  e.preventDefault();
+  const inputs=[...$("fields").querySelectorAll("input")];
+  const i=inputs.indexOf(e.target);
+  if(i<inputs.length-1) inputs[i+1].focus(); else submitQuestion();
+});
+$("quitBtn").onclick = ()=>{ if(confirm("Vols abandonar la ronda?")) goStart(); };
+
+/* ---------- Resultats ---------- */
+function finish(){
+  let ok=0,total=0, perfect=0;
+  const rows = answers.map(({v,cue,fields,given})=>{
+    const lines = fields.map(f=>{
+      const c = isCorrect(f, given[f]||"", v);
+      total++; if(c) ok++;
+      return {f, c, given:(given[f]||"").trim(), right:showCorrect(f,v)};
+    });
+    const all = lines.every(l=>l.c);
+    if(all) perfect++;
+    return {v, cue, lines, all};
+  });
+  window._rows = rows;
+  $("scoreBig").textContent = `${ok}/${total}`;
+  $("scoreText").textContent = `${perfect} de ${rows.length} verbs totalment correctes`;
+  const pct = Math.round(ok/total*100);
+  $("scoreSub").textContent = pct===100 ? "Perfecte, ni una errada!" : `${pct}% d'encerts. Revisa a sota les errades.`;
+  $("retryErr").classList.toggle("hidden", perfect===rows.length);
+  $("onlyErr").checked = perfect<rows.length;
+  renderReview();
+  show("results");
+  window.scrollTo(0,0);
+}
+function renderReview(){
+  const only = $("onlyErr").checked;
+  $("review").innerHTML = window._rows.filter(r=>!only || !r.all).map(r=>{
+    const [ctxt,clab] = cueText(r.v,r.cue);
+    const head = `${esc(ctxt)} <small>${esc(clab)}</small>`;
+    return `<div class="vcard ${r.all?"allok":""}"><h3>${head}</h3>` + r.lines.map(l=>
+      `<div class="line ${l.c?"ok":"bad"}"><b>${FIELD_LABEL[l.f]}</b><span><span class="mark">${l.c?"✓":"✗"}</span> ` +
+      (l.c ? esc(l.given) : `${l.given?`<span class="wrong">${esc(l.given)}</span> `:"<i>(en blanc)</i> "}→ <b>${esc(l.right)}</b>`) +
+      `</span></div>`).join("") + `</div>`;
+  }).join("") || `<div class="card muted">No hi ha errades per mostrar.</div>`;
+}
+$("onlyErr").onchange = renderReview;
+$("retryErr").onclick = ()=>startRound(window._rows.filter(r=>!r.all).map(r=>r.v.inf));
+$("again").onclick = ()=>startRound(window._rows.map(r=>r.v.inf));
+$("toSetup").onclick = ()=>{ writeCfg(); renderGrid(); show("setup"); };
+
+/* ---------- Inici ---------- */
+let fromLink = false;
+function goStart(){
+  if(fromLink){ $("introCount").textContent = selected.size; show("intro"); }
+  else { writeCfg(); renderGrid(); show("setup"); }
+}
+$("introStart").onclick = ()=>startRound([...selected]);
+$("introEdit").onclick = ()=>{ writeCfg(); renderGrid(); show("setup"); };
+
+(function init(){
+  const p = new URLSearchParams(location.search);
+  const v = (p.get("v")||"").split(",").filter(k=>BY[k]);
+  if(v.length){
+    fromLink = true;
+    selected = new Set(v);
+    cfg.cue = ["inf","tr","rnd"].includes(p.get("c")) ? p.get("c") : "inf";
+    cfg.askTr = p.get("t")!=="0";
+    cfg.shuffle = p.get("s")!=="0";
+  }
+  goStart();
+})();
+</script>
+</body>
+</html>
