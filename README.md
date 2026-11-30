@@ -2,7 +2,7 @@
 
 *[Versión en castellano](#versión-en-castellano) · [English version](#english-version)*
 
-Web per a practicar els verbs irregulars de l'anglés (infinitive, past simple i past participle) i la seua traducció. Està pensada perquè el professorat prepare rondes de preguntes i les comparteixca amb l'alumnat per mitjà d'un enllaç o d'un codi QR. Funciona en qualsevol navegador, també en mòbils i tauletes.
+Web per a practicar els verbs irregulars de l'anglés (infinitive, past simple i past participle) i la seua traducció. Està pensada perquè el professorat prepare rondes de preguntes i les compartisca amb l'alumnat per mitjà d'un enllaç o d'un codi QR. Funciona en qualsevol navegador, també en mòbils i tauletes.
 
 Tota la web és un sol fitxer, `index.html`, sense instal·lacions ni servidor propi. No recull ni guarda cap dada de l'alumnat. Es publica gratis amb GitHub Pages.
 
@@ -18,15 +18,11 @@ En acabar, es veu la puntuació i, verb per verb, què s'ha respost, en roig les
 
 Les formes verbals accepten les variants vàlides, com `was / were`, `dreamed / dreamt` o `got / gotten`. A la traducció no es tenen en compte els accents ni la part reflexiva, de manera que `despertar-se` i `despertar` valen igual. Es poden escriure diverses respostes separades per `/`, `,` o `;`, i totes han de ser vàlides.
 
-## Publicar-la a GitHub Pages
-
-Crea un repositori nou i puja-hi `index.html` (i este `README.md`). Ves a *Settings → Pages*, tria «Deploy from a branch», la branca `main` i la carpeta `/ (root)`. Al cap d'un minut la web estarà a `https://elteuusuari.github.io/nom-del-repositori/`. Per a actualitzar-la, substitueix el fitxer al repositori.
-
 ## Compartir una ronda amb l'alumnat
 
-Quan s'obri l'adreça de la web sense res darrere, apareix la pantalla de configuració. Amb el botó «Copiar l'enllaç per als alumnes» es copia una adreça que du dins els verbs triats i totes les opcions, i apareix també un codi QR amb el mateix enllaç. L'alumnat el pot escanejar amb la càmera del mòbil o de la tauleta. El QR es pot ampliar per a projectar-lo a la pissarra i es pot descarregar com a imatge PNG. Si es canvien els verbs o les opcions, el QR s'amaga fins que es torna a copiar l'enllaç, perquè ja no correspondria a la ronda.
+Quan s'obri l'adreça de la web sense res darrere, apareix la pantalla de configuració. Amb el botó «Copiar l'enllaç per als alumnes» es copia una adreça que duu dins els verbs triats i totes les opcions, i apareix també un codi QR amb el mateix enllaç. L'alumnat el pot escanejar amb la càmera del mòbil o de la tauleta. El QR es pot ampliar per a projectar-lo a la pissarra i es pot descarregar com a imatge PNG. Si es canvien els verbs o les opcions, el QR s'amaga fins que es torna a copiar l'enllaç, perquè ja no correspondria a la ronda.
 
-Qui òbri l'enllaç veu només una pantalla d'inici amb el botó «Començar», sense accés a la configuració, a l'editor de traduccions ni a la tria d'altres verbs. El botó «Provar la ronda» permet a qui l'ha preparada veure-la abans de compartir-la.
+Qui obri l'enllaç veu només una pantalla d'inici amb el botó «Començar», sense accés a la configuració, a l'editor de traduccions ni a la tria d'altres verbs. El botó «Provar la ronda» permet a qui l'ha preparada veure-la abans de compartir-la.
 
 L'enllaç es construïx amb paràmetres a l'adreça, de manera que també es pot escriure a mà. `v` és la llista de verbs separats per comes; `c` és la forma donada (`inf`, `past`, `pp`, `tr` o `rnd`); `l` és la llengua (`ca`, `es` o `en`); i `s` val `1` per a barrejar l'ordre i `0` per a mantindre'l. Un exemple:
 
@@ -38,7 +34,7 @@ Com més verbs es trien, més llarg és l'enllaç i més dens el codi QR. Amb la
 
 ## Editar les traduccions
 
-Les traduccions poden variar segons la zona o el nivell, així que es poden modificar des de la pantalla de configuració, amb el botó «Editar traduccions». Cada verb accepta totes les traduccions que es donen per bones, separades per `/`, tant en català com en castellà. Hi ha un botó per restablir les originals.
+Les traduccions poden variar segons la variant lingüística o el nivell, així que es poden modificar des de la pantalla de configuració, amb el botó «Editar traduccions». Cada verb accepta totes les traduccions que es donen per bones, separades per `/`, tant en català com en castellà. Hi ha un botó per restablir les originals.
 
 Els canvis es guarden només en el navegador des d'on s'han fet. Perquè l'alumnat també els veja, cal descarregar el fitxer `traduccions.json` amb el botó de baix i pujar-lo al repositori, al costat d'`index.html`. La web el llig sola a l'obrir-se. L'ordre de prioritat és: traduccions incloses al codi, després `traduccions.json` i, per damunt de tot, els canvis guardats en el navegador. El fitxer té esta forma, i només cal que continga els verbs que s'han canviat:
 
