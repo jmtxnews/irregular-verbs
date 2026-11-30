@@ -2,7 +2,7 @@
 
 *[Versión en castellano](#versión-en-castellano) · [English version](#english-version)*
 
-Web per a practicar els verbs irregulars de l'anglés (infinitive, past simple i past participle) i la seua traducció. Està pensada perquè el professorat prepare rondes de preguntes i les compartisca amb l'alumnat per mitjà d'un enllaç o d'un codi QR. Funciona en qualsevol navegador, també en mòbils i tauletes.
+Web per a practicar els verbs irregulars de l'anglés (infinitive, past simple i past participle) i la seua traducció. Està pensada perquè el professorat prepare rondes de preguntes i les comparteixca amb l'alumnat per mitjà d'un enllaç o d'un codi QR. Funciona en qualsevol navegador, també en mòbils i tauletes.
 
 Tota la web és un sol fitxer, `index.html`, sense instal·lacions ni servidor propi. No recull ni guarda cap dada de l'alumnat. Es publica gratis amb GitHub Pages.
 
@@ -18,11 +18,15 @@ En acabar, es veu la puntuació i, verb per verb, què s'ha respost, en roig les
 
 Les formes verbals accepten les variants vàlides, com `was / were`, `dreamed / dreamt` o `got / gotten`. A la traducció no es tenen en compte els accents ni la part reflexiva, de manera que `despertar-se` i `despertar` valen igual. Es poden escriure diverses respostes separades per `/`, `,` o `;`, i totes han de ser vàlides.
 
+## Publicar-la a GitHub Pages
+
+Crea un repositori nou i puja-hi `index.html` (i este `README.md`). Ves a *Settings → Pages*, tria «Deploy from a branch», la branca `main` i la carpeta `/ (root)`. Al cap d'un minut la web estarà a `https://elteuusuari.github.io/nom-del-repositori/`. Per a actualitzar-la, substitueix el fitxer al repositori.
+
 ## Compartir una ronda amb l'alumnat
 
-Quan s'obri l'adreça de la web sense res darrere, apareix la pantalla de configuració. Amb el botó «Copiar l'enllaç per als alumnes» es copia una adreça que duu dins els verbs triats i totes les opcions, i apareix també un codi QR amb el mateix enllaç. L'alumnat el pot escanejar amb la càmera del mòbil o de la tauleta. El QR es pot ampliar per a projectar-lo a la pissarra i es pot descarregar com a imatge PNG. Si es canvien els verbs o les opcions, el QR s'amaga fins que es torna a copiar l'enllaç, perquè ja no correspondria a la ronda.
+Quan s'obri l'adreça de la web sense res darrere, apareix la pantalla de configuració. Amb el botó «Copiar l'enllaç per als alumnes» es copia una adreça que du dins els verbs triats i totes les opcions, i apareix també un codi QR amb el mateix enllaç. L'alumnat el pot escanejar amb la càmera del mòbil o de la tauleta. El QR es pot ampliar per a projectar-lo a la pissarra i es pot descarregar com a imatge PNG. Si es canvien els verbs o les opcions, el QR s'amaga fins que es torna a copiar l'enllaç, perquè ja no correspondria a la ronda.
 
-Qui obri l'enllaç veu només una pantalla d'inici amb el botó «Començar», sense accés a la configuració, a l'editor de traduccions ni a la tria d'altres verbs. El botó «Provar la ronda» permet a qui l'ha preparada veure-la abans de compartir-la.
+Qui òbri l'enllaç veu només una pantalla d'inici amb el botó «Començar», sense accés a la configuració, a l'editor de traduccions ni a la tria d'altres verbs. El botó «Provar la ronda» permet a qui l'ha preparada veure-la abans de compartir-la.
 
 L'enllaç es construïx amb paràmetres a l'adreça, de manera que també es pot escriure a mà. `v` és la llista de verbs separats per comes; `c` és la forma donada (`inf`, `past`, `pp`, `tr` o `rnd`); `l` és la llengua (`ca`, `es` o `en`); i `s` val `1` per a barrejar l'ordre i `0` per a mantindre'l. Un exemple:
 
@@ -34,7 +38,7 @@ Com més verbs es trien, més llarg és l'enllaç i més dens el codi QR. Amb la
 
 ## Editar les traduccions
 
-Les traduccions poden variar segons la variant lingüística o el nivell, així que es poden modificar des de la pantalla de configuració, amb el botó «Editar traduccions». Cada verb accepta totes les traduccions que es donen per bones, separades per `/`, tant en català com en castellà. Hi ha un botó per restablir les originals.
+Les traduccions poden variar segons la zona o el nivell, així que es poden modificar des de la pantalla de configuració, amb el botó «Editar traduccions». Cada verb accepta totes les traduccions que es donen per bones, separades per `/`, tant en català com en castellà. Hi ha un botó per restablir les originals.
 
 Els canvis es guarden només en el navegador des d'on s'han fet. Perquè l'alumnat també els veja, cal descarregar el fitxer `traduccions.json` amb el botó de baix i pujar-lo al repositori, al costat d'`index.html`. La web el llig sola a l'obrir-se. L'ordre de prioritat és: traduccions incloses al codi, després `traduccions.json` i, per damunt de tot, els canvis guardats en el navegador. El fitxer té esta forma, i només cal que continga els verbs que s'han canviat:
 
@@ -55,7 +59,11 @@ Tot el funcionament és al navegador de cada persona. La web no envia cap result
 
 ## Fitxers del repositori
 
-`index.html` és tota l'aplicació, amb el generador de codis QR inclòs. `traduccions.json` és opcional i conté les traduccions modificades. Un fitxer d'imatge, com `logo.png`, és opcional i serveix per al logo. Este `README.md` és la documentació.
+`index.html` és tota l'aplicació, amb el generador de codis QR inclòs. `traduccions.json` és opcional i conté les traduccions modificades. Un fitxer d'imatge, com `logo.png`, és opcional i serveix per al logo. `LICENSE` indica la llicència de l'obra. Este `README.md` és la documentació.
+
+## Llicència
+
+© 2026 A. Gisbert. Esta obra està subjecta a la llicència [Reconeixement-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca). Es pot usar, copiar i adaptar lliurement per a fins no comercials, sempre que es reconega l'autoria i que les versions derivades es compartisquen amb la mateixa llicència. No es pot vendre ni incloure en cap producte o servei de pagament. El text legal complet es troba en [creativecommons.org](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode). El generador de QR inclòs conserva la seua pròpia llicència MIT (vegeu l'apartat següent).
 
 ## Crèdits de tercers
 
@@ -124,7 +132,11 @@ Todo el funcionamiento ocurre en el navegador de cada persona. La web no envía 
 
 ## Archivos del repositorio
 
-`index.html` es toda la aplicación, con el generador de códigos QR incluido. `traduccions.json` es opcional y contiene las traducciones modificadas. Un archivo de imagen, como `logo.png`, es opcional y sirve para el logo. Este `README.md` es la documentación.
+`index.html` es toda la aplicación, con el generador de códigos QR incluido. `traduccions.json` es opcional y contiene las traducciones modificadas. Un archivo de imagen, como `logo.png`, es opcional y sirve para el logo. `LICENSE` indica la licencia de la obra. Este `README.md` es la documentación.
+
+## Licencia
+
+© 2026 A. Gisbert. Esta obra está sujeta a la licencia [Reconocimiento-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es). Se puede usar, copiar y adaptar libremente con fines no comerciales, siempre que se reconozca la autoría y que las versiones derivadas se compartan con la misma licencia. No se puede vender ni incluir en ningún producto o servicio de pago. El texto legal completo se encuentra en [creativecommons.org](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode). El generador de QR incluido conserva su propia licencia MIT (véase el apartado siguiente).
 
 ## Créditos de terceros
 
@@ -193,7 +205,11 @@ Everything runs in each person's own browser. The site does not send any result 
 
 ## Repository files
 
-`index.html` is the whole application, with the QR code generator included. `traduccions.json` is optional and contains the modified translations. An image file, such as `logo.png`, is optional and is used for the logo. This `README.md` is the documentation.
+`index.html` is the whole application, with the QR code generator included. `traduccions.json` is optional and contains the modified translations. An image file, such as `logo.png`, is optional and is used for the logo. `LICENSE` states the licence of the work. This `README.md` is the documentation.
+
+## Licence
+
+© 2026 A. Gisbert. This work is licensed under a [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en). It may be freely used, copied and adapted for non-commercial purposes, as long as the author is credited and any derived versions are shared under the same licence. It may not be sold or included in any paid product or service. The full legal text is available at [creativecommons.org](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode). The bundled QR generator keeps its own MIT licence (see the next section).
 
 ## Third-party credits
 
