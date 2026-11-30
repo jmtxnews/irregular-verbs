@@ -1,6 +1,6 @@
 # Irregular Verbs · Pràctica
 
-Web per a practicar els verbs irregulars de l'anglés (infinitive, past simple i past participle) i la seua traducció. Està pensada perquè el mestre prepare rondes de preguntes i les comparteixca amb els alumnes per mitjà d'un enllaç o d'un codi QR. Funciona en qualsevol navegador, també en mòbils i tauletes.
+Web per a practicar els verbs irregulars de l'anglés (infinitive, past simple i past participle) i la seua traducció. Està pensada perquè el mestre o mestra prepare rondes de preguntes i les comparteixca amb l'alumnat per mitjà d'un enllaç o d'un codi QR. Funciona en qualsevol navegador, també en mòbils i tauletes.
 
 Tota la web és un sol fitxer, `index.html`, sense instal·lacions ni servidor propi. No recull ni guarda cap dada dels alumnes. Es publica gratis amb GitHub Pages.
 
