@@ -159,6 +159,8 @@ input.nick{max-width:320px}
         <label for="roundTitle" style="margin-top:6px"><span class="muted">Nom de la ronda (opcional)</span></label>
         <input type="text" id="roundTitle" maxlength="40" placeholder="p. ex. Unit 3 · 5é A" aria-label="Nom de la ronda">
         <p class="note" id="collectNote"></p>
+        <button class="small" id="testConn" style="margin-top:6px">Provar la connexió amb el full</button>
+        <p class="note" id="testMsg" role="status"></p>
       </fieldset>
     </div>
 
@@ -218,7 +220,7 @@ input.nick{max-width:320px}
     <details>
       <summary>Recollir els resultats dels alumnes</summary>
       <p>Si marques «Demanar un sobrenom i recollir els resultats», l'alumne escriu un sobrenom abans de començar i, quan acaba, el resultat s'envia a un full de càlcul de Google que és teu. Hi apareixen dues pestanyes: <b>Resultats</b> (una fila per alumne i intent, amb els encerts i el percentatge) i <b>Errades</b> (una fila per cada errada: verb, casella, resposta i resposta correcta), que et serveix per veure quins verbs fallen més.</p>
-      <p>Cal preparar-ho una sola vegada:</p>
+      <p><b>Opció A: Apps Script</b> (la més completa). Cal preparar-ho una sola vegada:</p>
       <ol>
         <li>Crea un full de càlcul nou a Google Drive.</li>
         <li>Ves a <i>Extensions → Apps Script</i>, esborra el que hi haja i enganxa el codi de sota.</li>
@@ -227,6 +229,22 @@ input.nick{max-width:320px}
       </ol>
       <pre class="code" id="gsCode"></pre>
       <div class="row"><button class="small" id="gsCopy">Copiar el codi</button><span class="muted" id="gsMsg"></span></div>
+      <p><b>Si no arriba res al full:</b></p>
+      <ol>
+        <li>«Provar la ronda» no envia mai res. Per comprovar-ho de veritat, marca «Demanar un sobrenom…», copia l'enllaç per als alumnes i obri'l (millor en una finestra d'incògnit).</li>
+        <li>Prem «Provar la connexió amb el full», al costat de la casella de resultats. Et dirà si l'adreça respon i, si pot, confirmarà que l'script ha rebut la prova.</li>
+        <li>Obri l'adreça que acabe en <code>/exec</code> en una pestanya. Si l'script està ben implementat, veuràs «Funciona. Full de càlcul: …» amb l'enllaç del full on s'estan guardant les dades. Si et demana iniciar sessió o dona un error, revisa que l'accés siga «Qualsevol persona».</li>
+        <li>Si canvies el codi de l'script, has d'implementar-lo de nou: <i>Implementar → Gestiona les implementacions → llapis → Versió: Nova versió → Implementar</i>. Amb una nova implementació l'adreça canvia, i amb «Nova versió» es manté.</li>
+      </ol>
+      <p><b>Opció B: Google Form</b>, si el teu compte no et deixa crear Apps Script. No cal programar res, però hi ha una sola pestanya amb una fila per alumne i intent, i les errades van juntes en una columna de text.</p>
+      <ol>
+        <li>Crea un Google Form amb sis preguntes de resposta curta, sense marcar-les com a obligatòries: <i>Ronda, Sobrenom, Tipus, Encerts, Total</i> i <i>Errades</i> (esta última, de tipus «Paràgraf»).</li>
+        <li>A la configuració del formulari, deixa desactivat l'inici de sessió obligatori (és a dir, que no estiga restringit a usuaris de l'organització) i no limites a una resposta per persona.</li>
+        <li>Al menú ⋮ del formulari, tria «Obtén l'enllaç prellenat». Escriu en cada pregunta exactament este text en majúscules: <code>RONDA</code>, <code>SOBRENOM</code>, <code>TIPUS</code>, <code>ENCERTS</code>, <code>TOTAL</code> i <code>ERRADES</code>. Prem «Obtén l'enllaç» i copia'l.</li>
+        <li>Enganxa eixe enllaç a <code>formLink</code>, dins del bloc PERSONALITZACIÓ d'<b>index.html</b> (deixa <code>resultsUrl</code> en blanc) i torna a pujar el fitxer a GitHub.</li>
+        <li>A la pestanya «Respostes» del formulari, enllaça'l amb un full de càlcul per veure-les en forma de taula.</li>
+      </ol>
+      <p>Si ni el formulari et deixa obrir-lo sense compte de l'organització, l'última opció és fer el full de càlcul o el formulari des d'un compte personal de Google. Els alumnes no han d'iniciar sessió en cap cas. Pensa només en la política de dades del centre, perquè les dades quedarien fora del teu compte professional.</p>
       <p><b>Tingues en compte:</b> el sobrenom no ha de ser el nom real de l'alumne; consulta la política de protecció de dades del teu centre abans d'usar-ho amb famílies. L'adreça de l'aplicació queda visible en el codi de la pàgina, de manera que qualsevol persona que la trobe podria enviar-hi dades falses, i un alumne amb coneixements informàtics podria alterar el seu propi resultat. Per això val per a seguiment formatiu, no per a notes.</p>
       <p>Si no connectes cap full de càlcul, els alumnes encara poden copiar el seu resultat des de l'última pantalla i enviar-te'l per Aules o Teams.</p>
     </details>
@@ -318,7 +336,12 @@ const SITE = {
   // Adreça de l'aplicació web de Google Apps Script que rep els resultats
   // (vegeu «Ajuda → Recollir els resultats dels alumnes»). En blanc = no s'envia res.
   // Exemple: "https://script.google.com/macros/s/XXXXXXXX/exec"
-  resultsUrl: ""
+  resultsUrl: "https://script.google.com/macros/s/AKfycbzZNiB09CFUV7GRWCt3g-1rtcxo_uOzP6yIGuu-M6vgAMdWhn1jLa3Ocfc5DGA5OCYe/exec",
+
+  // ALTERNATIVA sense Apps Script: enllaç «prellenat» d'un Google Form
+  // (vegeu «Ajuda → Recollir els resultats dels alumnes → Opció B»).
+  // Només s'usa si resultsUrl està en blanc.
+  formLink: ""
 };
 
 /* ---------- Dades: infinitiu|past simple|past participle|català|castellà (alternatives amb "/") ---------- */
@@ -626,7 +649,7 @@ function writeCfg(){
   updateCollectNote();
 }
 function updateCollectNote(){
-  $("collectNote").textContent = SITE.resultsUrl
+  $("collectNote").textContent = (SITE.resultsUrl || parseForm(SITE.formLink))
     ? "Connectat: els resultats s'enviaran al teu full de càlcul."
     : "Encara no has connectat cap full de càlcul (vegeu Ajuda). Els alumnes podran copiar el seu resultat, però no s'enviarà enlloc.";
 }
@@ -802,31 +825,85 @@ function resultText(){
     errs.push(`- ${r.v.inf} (${fieldLabel(l.f)}): ${l.given || "(en blanc)"} → ${l.right}`)));
   return `${head}\nEncerts: ${ok}/${total} (${pct}%)` + (errs.length ? `\nErrades:\n${errs.join("\n")}` : "");
 }
+/* Google Form prellenat -> adreça d'enviament i camps */
+const FORM_KEYS = ["RONDA","SOBRENOM","TIPUS","ENCERTS","TOTAL","ERRADES"];
+function parseForm(link){
+  try{
+    if(!link) return null;
+    const u = new URL(link);
+    const m = u.pathname.match(/^(.*\/forms\/d\/e\/[^\/]+)\//);
+    if(!m) return null;
+    const map = {};
+    u.searchParams.forEach((val,key)=>{
+      const k = val.trim().toUpperCase();
+      if(/^entry\.\d+$/.test(key) && FORM_KEYS.includes(k)) map[k] = key;
+    });
+    if(!map.SOBRENOM || !map.ENCERTS) return null;
+    return {action: u.origin + m[1] + "/formResponse", map};
+  }catch(e){ return null; }
+}
+const newId = ()=> (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now())+Math.random().toString(36).slice(2);
+
+/* Envia un resultat. Retorna: "ok" (confirmat), "sent" (enviat, no es pot confirmar),
+   "bad" (l'adreça respon però no com s'espera), "fail" (no s'ha pogut contactar), "none" (sense connexió) */
+async function deliver(data){
+  const form = SITE.resultsUrl ? null : parseForm(SITE.formLink);
+  if(!SITE.resultsUrl && !form) return "none";
+  if(form){
+    const vals = {
+      RONDA: data.round || "", SOBRENOM: data.nick, TIPUS: data.kind, ENCERTS: String(data.ok), TOTAL: String(data.total),
+      ERRADES: data.errors.map(e=>`${e.verb} (${e.field}): ${e.given || "(en blanc)"} → ${e.right}`).join("\n").slice(0,3000)
+    };
+    const body = new URLSearchParams();
+    for(const k of FORM_KEYS) if(form.map[k]) body.append(form.map[k], vals[k]);
+    try{ await fetch(form.action, {method:"POST", mode:"no-cors", body}); return "sent"; }
+    catch(e){ return "fail"; }
+  }
+  const body = JSON.stringify({id:newId(), ...data});
+  const opts = {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body};
+  try{
+    const r = await fetch(SITE.resultsUrl, opts);
+    try{ const j = await r.json(); return j && j.ok ? "ok" : "bad"; }
+    catch(e){ return "bad"; }
+  }catch(e){
+    // El navegador no deixa llegir la resposta (CORS) o no hi ha xarxa. L'script ignora duplicats per ID,
+    // així que es reenvia sense llegir la resposta.
+    try{ await fetch(SITE.resultsUrl, {...opts, mode:"no-cors"}); return "sent"; }
+    catch(e2){ return "fail"; }
+  }
+}
 async function sendResult(){
   const st = $("sendStatus");
   if(!(fromLink && cfg.collect && nick)){ st.classList.add("hidden"); return; }
   st.classList.remove("hidden");
-  if(!SITE.resultsUrl){
-    st.textContent = "Esta ronda no té connexió per a enviar resultats. Copia el teu resultat i envia'l al teu mestre.";
-    return;
-  }
+  const COPY = " Copia el resultat i envia'l al teu mestre.";
   st.textContent = "Enviant el resultat…";
   const errors = [];
   window._rows.forEach(r=>r.lines.filter(l=>!l.c).forEach(l=>
     errors.push({verb:r.v.inf, field:fieldLabel(l.f), given:l.given, right:l.right})));
-  const payload = {
-    id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now())+Math.random().toString(36).slice(2),
-    round: cfg.title || "", nick, kind: roundKind,
-    ok: window._summary.ok, total: window._summary.total, errors
-  };
-  try{
-    const r = await fetch(SITE.resultsUrl, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)});
-    const j = await r.json();
-    st.textContent = j && j.ok ? "Resultat enviat al mestre. ✓" : "No s'ha pogut confirmar l'enviament. Copia el resultat i envia'l al teu mestre.";
-  }catch(e){
-    st.textContent = "No s'ha pogut confirmar l'enviament. Copia el resultat i envia'l al teu mestre.";
-  }
+  const res = await deliver({round:cfg.title||"", nick, kind:roundKind, ok:window._summary.ok, total:window._summary.total, errors});
+  st.textContent = {
+    ok:   "Resultat enviat al mestre. ✓",
+    sent: "S'ha enviat el resultat al mestre.",
+    bad:  "No s'ha pogut enviar el resultat." + COPY,
+    fail: "No s'ha pogut enviar el resultat." + COPY,
+    none: "Esta ronda no té connexió per a enviar resultats." + COPY
+  }[res];
 }
+
+/* ---------- Prova de connexió (mestre) ---------- */
+$("testConn").onclick = async ()=>{
+  const m = $("testMsg");
+  m.textContent = "Provant…";
+  const res = await deliver({round:"prova de connexió", nick:"PROVA", kind:"prova", ok:1, total:1, errors:[]});
+  m.textContent = {
+    ok:   "Connexió correcta ✓. Mira el full: ha d'haver aparegut una fila amb el sobrenom PROVA.",
+    sent: "S'ha enviat la prova, però des d'ací no es pot confirmar. Mira el full: ha d'aparéixer una fila amb el sobrenom PROVA. Si no hi apareix, el problema és a l'script (vegeu l'Ajuda).",
+    bad:  "L'adreça respon, però no com s'espera: l'script dona un error o no és accessible. Revisa que l'accés siga «Qualsevol persona» i que hages implementat l'última versió del codi (vegeu l'Ajuda).",
+    fail: "No s'ha pogut contactar amb l'adreça. Comprova que acabe en /exec i que tens connexió a internet.",
+    none: "Encara no hi ha cap full de càlcul connectat (vegeu l'Ajuda)."
+  }[res];
+};
 $("copyRes").onclick = async ()=>{
   const t = resultText();
   try{ await navigator.clipboard.writeText(t); $("copyRes").textContent = "Resultat copiat ✓"; setTimeout(()=>$("copyRes").textContent="Copiar el resultat",2000); }
@@ -854,9 +931,26 @@ function safe(v) {
   return /^[=+\\-@]/.test(v) ? "'" + v : v;   // evita que una resposta es note com a fórmula
 }
 
+// Si l'script no està lligat a un full de càlcul, en crea un i el recorda.
+function getSS() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (ss) return ss;
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty("SS_ID");
+  if (id) { try { return SpreadsheetApp.openById(id); } catch (e) {} }
+  ss = SpreadsheetApp.create("Verbs irregulars - resultats");
+  props.setProperty("SS_ID", ss.getId());
+  return ss;
+}
+
+// Per comprovar que l'adreça funciona: obri-la en una pestanya del navegador.
+function doGet() {
+  return ContentService.createTextOutput("Funciona. Full de càlcul: " + getSS().getUrl());
+}
+
 function doPost(e) {
   var data = JSON.parse(e.postData.contents);
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = getSS();
   var res = ss.getSheetByName("Resultats") || ss.insertSheet("Resultats");
   var err = ss.getSheetByName("Errades") || ss.insertSheet("Errades");
   var lock = LockService.getScriptLock();
