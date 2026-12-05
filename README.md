@@ -28,13 +28,13 @@ Quan s'obri l'adreça de la web sense res darrere, apareix la pantalla de config
 
 Qui òbri l'enllaç veu només una pantalla d'inici amb el botó «Començar», sense accés a la configuració, a l'editor de traduccions ni a la tria d'altres verbs. El botó «Provar la ronda» permet a qui l'ha preparada veure-la abans de compartir-la.
 
-L'enllaç es construïx amb paràmetres a l'adreça, de manera que també es pot escriure a mà. `v` és la llista de verbs separats per comes; `c` és la forma donada (`inf`, `past`, `pp`, `tr` o `rnd`); `l` és la llengua (`ca`, `es` o `en`); i `s` val `1` per a barrejar l'ordre i `0` per a mantindre'l. Un exemple:
+L'enllaç és sempre curt, siga quin siga el nombre de verbs. La ronda sencera (els verbs triats, la llengua, la forma donada i si s'ordenen a l'atzar) va codificada en unes poques lletres, al paràmetre `r` de l'adreça, sense servidors ni serveis externs pel mig. Un exemple:
 
 ```
-https://elteuusuari.github.io/irregular-verbs/?v=go,be,leave&c=rnd&l=ca&s=1
+https://elteuusuari.github.io/irregular-verbs/?r=EAAAAAhAAIAAsAAAAAQQAAAEAQ
 ```
 
-Com més verbs es trien, més llarg és l'enllaç i més dens el codi QR. Amb la llista completa continua sent llegible, però en este cas convé mostrar-lo ampliat.
+El codi QR resultant és senzill i es llig bé fins i tot des de lluny. Els enllaços llargs de versions anteriors, amb paràmetres com `?v=go,be,leave&c=rnd&l=ca&s=1`, continuen funcionant. Cada verb ocupa una posició fixa dins del codi, per això la llista `VERB_ORDER` d'`index.html` no s'ha de reordenar ni esborrar; si s'afegixen verbs nous, cal afegir-los al final d'eixa llista perquè els enllaços ja compartits continuen apuntant als mateixos verbs.
 
 ## Editar les traduccions
 
@@ -103,13 +103,13 @@ Cuando se abre la dirección de la web sin nada detrás, aparece la pantalla de 
 
 Quien abra el enlace ve únicamente una pantalla de inicio con el botón «Començar» (empezar), sin acceso a la configuración, al editor de traducciones ni a la elección de otros verbos. El botón «Provar la ronda» (probar la ronda) permite a quien la ha preparado verla antes de compartirla.
 
-El enlace se construye con parámetros en la dirección, así que también se puede escribir a mano. `v` es la lista de verbos separados por comas; `c` es la forma dada (`inf`, `past`, `pp`, `tr` o `rnd`); `l` es el idioma (`ca`, `es` o `en`); y `s` vale `1` para mezclar el orden y `0` para mantenerlo. Un ejemplo:
+El enlace es siempre corto, sea cual sea el número de verbos. La ronda entera (los verbos elegidos, el idioma, la forma dada y si se ordenan al azar) va codificada en unas pocas letras, en el parámetro `r` de la dirección, sin servidores ni servicios externos de por medio. Un ejemplo:
 
 ```
-https://tuusuario.github.io/irregular-verbs/?v=go,be,leave&c=rnd&l=es&s=1
+https://tuusuario.github.io/irregular-verbs/?r=EAAAAAhAAIAAsAAAAAQQAAAEAQ
 ```
 
-Cuantos más verbos se eligen, más largo es el enlace y más denso el código QR. Con la lista completa sigue siendo legible, pero en ese caso conviene mostrarlo ampliado.
+El código QR resultante es sencillo y se lee bien incluso desde lejos. Los enlaces largos de versiones anteriores, con parámetros como `?v=go,be,leave&c=rnd&l=es&s=1`, siguen funcionando. Cada verbo ocupa una posición fija dentro del código, por eso la lista `VERB_ORDER` de `index.html` no debe reordenarse ni borrarse; si se añaden verbos nuevos, hay que añadirlos al final de esa lista para que los enlaces ya compartidos sigan apuntando a los mismos verbos.
 
 ## Editar las traducciones
 
@@ -178,13 +178,13 @@ When the site address is opened with nothing after it, the setup screen appears.
 
 Anyone opening the link only sees a start screen with the «Començar» (start) button, with no access to the setup, the translation editor or the choice of other verbs. The «Provar la ronda» (try the round) button lets the person who prepared it see it before sharing.
 
-The link is built with parameters in the address, so it can also be written by hand. `v` is the list of verbs separated by commas; `c` is the form given (`inf`, `past`, `pp`, `tr` or `rnd`); `l` is the language (`ca`, `es` or `en`); and `s` is `1` to shuffle the order and `0` to keep it. For example:
+The link is always short, however many verbs are chosen. The whole round (the chosen verbs, the language, the form given and whether the order is shuffled) is encoded in a few letters, in the `r` parameter of the address, with no servers or external services in between. For example:
 
 ```
-https://yourusername.github.io/irregular-verbs/?v=go,be,leave&c=rnd&l=en&s=1
+https://yourusername.github.io/irregular-verbs/?r=EAAAAAhAAIAAsAAAAAQQAAAEAQ
 ```
 
-The more verbs are chosen, the longer the link and the denser the QR code. It stays readable with the full list, but in that case it is best to show it enlarged.
+The resulting QR code is simple and easy to read even from a distance. Long links from earlier versions, with parameters such as `?v=go,be,leave&c=rnd&l=en&s=1`, still work. Each verb has a fixed position inside the code, so the `VERB_ORDER` list in `index.html` must not be reordered or have entries deleted; if new verbs are added, they must be added at the end of that list so that links already shared keep pointing to the same verbs.
 
 ## Editing translations
 

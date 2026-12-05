@@ -206,8 +206,8 @@ pre.code{background:var(--bg);border:1px solid var(--line);border-radius:10px;pa
 
     <details>
       <summary>Compartir l'enllaç amb els alumnes</summary>
-      <p>L'enllaç du dins els verbs, la llengua, la forma donada i les opcions que has triat. L'alumne l'obri i veu una pantalla d'inici amb el botó «Començar», sense cap accés a la configuració. En copiar-lo apareix també un codi QR amb el mateix enllaç, perquè els alumnes l'escanegen amb el mòbil o la tauleta. Pots ampliar-lo per a projectar-lo a la pissarra o descarregar-lo com a imatge. L'enllaç també el pots enganxar a Aules, Classroom, Teams o a un correu.</p>
-      <p>Cada ronda diferent necessita el seu propi enllaç; guarda'ls on vulgues. Si has triat molts verbs l'enllaç serà llarg, però funciona igual.</p>
+      <p>L'enllaç és curt i du la ronda sencera codificada (els verbs, la llengua, la forma donada i les opcions), sense servidors ni serveis externs. L'alumne l'obri i veu una pantalla d'inici amb el botó «Començar», sense cap accés a la configuració. En copiar-lo apareix també un codi QR amb el mateix enllaç, perquè els alumnes l'escanegen amb el mòbil o la tauleta. Pots ampliar-lo per a projectar-lo a la pissarra o descarregar-lo com a imatge. L'enllaç també el pots enganxar a Aules, Classroom, Teams o a un correu.</p>
+      <p>Cada ronda diferent necessita el seu propi enllaç; guarda'ls on vulgues. Els enllaços llargs de versions anteriors continuen funcionant.</p>
     </details>
 
     <details>
@@ -470,6 +470,44 @@ write|wrote|written|escriure|escribir
 
 const V = RAW.map(([inf,past,pp])=>({inf, past:past.split("/"), pp:pp.split("/")}));
 const BY = Object.fromEntries(V.map(v=>[v.inf,v]));
+
+/* ---------- Enllaços curts ----------
+   La ronda es codifica en poques lletres (un bit per verb) segons l'ordre d'esta llista.
+   IMPORTANT: no reordenar ni esborrar verbs d'esta llista, o els enllaços ja compartits deixarien
+   d'apuntar als mateixos verbs. Si afegixes verbs nous a RAW, afig-los també AL FINAL d'esta llista. */
+const VERB_ORDER = `
+  arise awake be bear beat become begin bend bet bid bind bite bleed blow break breed bring
+  broadcast build burn burst buy cast catch choose cling come cost creep cut deal dig dive do draw
+  dream drink drive eat fall feed feel fight find flee fling fly forbid forecast foresee forget
+  forgive freeze get give go grind grow hang have hear hide hit hold hurt keep kneel know lay lead
+  leap learn leave lend let lie light lose make mean meet mistake overcome overtake pay put quit
+  read ride ring rise run say see seek sell send set sew shake shed shine shoot show shrink shut
+  sing sink sit sleep slide smell sow speak speed spell spend spill spin spit split spread spring
+  stand steal stick sting stink strike swear sweep swell swim swing take teach tear tell think
+  throw tread undergo understand undo upset wake wear weave weep win wind withdraw withstand wring
+  write
+`.trim().split(/\s+/);
+const ORDER = VERB_ORDER.concat(V.map(v=>v.inf).filter(k=>!VERB_ORDER.includes(k)));
+const LANGS = ["ca","es","en"], CUES = ["inf","past","pp","tr","rnd"];
+function encodeRound(sel, c){
+  const bytes = new Uint8Array(1 + Math.ceil(ORDER.length/8));
+  bytes[0] = LANGS.indexOf(c.lang) | (CUES.indexOf(c.cue) << 2) | ((c.shuffle ? 1 : 0) << 5);   // bits 6-7: versió (0)
+  ORDER.forEach((k,i)=>{ if(sel.has(k)) bytes[1 + (i>>3)] |= 1 << (i&7); });
+  let end = bytes.length; while(end > 1 && bytes[end-1] === 0) end--;
+  return btoa(String.fromCharCode(...bytes.subarray(0,end))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function decodeRound(code){
+  try{
+    let t = code.replace(/-/g,"+").replace(/_/g,"/"); while(t.length % 4) t += "=";
+    const b = Uint8Array.from(atob(t), ch=>ch.charCodeAt(0));
+    if(!b.length) return null;
+    const lang = LANGS[b[0] & 3], cue = CUES[(b[0] >> 2) & 7], shuffle = !!((b[0] >> 5) & 1), ver = b[0] >> 6;
+    if(!lang || !cue || ver !== 0) return null;
+    const sel = new Set();
+    ORDER.forEach((k,i)=>{ if(((b[1 + (i>>3)] || 0) & (1 << (i&7))) && BY[k]) sel.add(k); });
+    return {lang, cue, shuffle, sel};
+  }catch(e){ return null; }
+}
 const DEF = {ca:{}, es:{}};
 RAW.forEach(([inf,,,ca,es])=>{ DEF.ca[inf]=ca.split("/"); DEF.es[inf]=es.split("/"); });
 let TR = JSON.parse(JSON.stringify(DEF));
@@ -607,12 +645,7 @@ function writeCfg(){
 }
 function buildLink(){
   readCfg();
-  const p = new URLSearchParams();
-  p.set("v",[...selected].join(","));
-  p.set("c",cfg.cue);
-  p.set("l",cfg.lang);
-  p.set("s",cfg.shuffle?1:0);
-  return location.origin + location.pathname + "?" + p.toString().replace(/%2C/g, ",");   // les comes no cal codificar-les: l'enllaç (i el QR) queda més curt
+  return location.origin + location.pathname + "?r=" + encodeRound(selected, cfg);
 }
 /* ---------- Codi QR ---------- */
 let currentQR = null;
@@ -864,8 +897,13 @@ $("introStart").onclick = ()=>startRound([...selected]);
 (async function init(){
   await loadTR();
   const p = new URLSearchParams(location.search);
-  const v = (p.get("v")||"").split(",").filter(k=>BY[k]);
-  if(v.length){
+  const rr = p.get("r") ? decodeRound(p.get("r")) : null;
+  const v = (p.get("v")||"").split(",").filter(k=>BY[k]);   // enllaços llargs antics: continuen funcionant
+  if(rr && rr.sel.size){
+    fromLink = true; selected = rr.sel;
+    cfg.lang = rr.lang; cfg.cue = rr.cue; cfg.shuffle = rr.shuffle;
+    if(cfg.lang==="en" && cfg.cue==="tr") cfg.cue = "inf";
+  } else if(v.length){
     fromLink = true;
     selected = new Set(v);
     cfg.cue = ["inf","past","pp","tr","rnd"].includes(p.get("c")) ? p.get("c") : "inf";
