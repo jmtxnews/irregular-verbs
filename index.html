@@ -744,7 +744,17 @@ function plan(v){
   else if(!all.includes(cue)) cue = "inf";
   return {v, cue, all, fields: all.filter(f=>f!==cue)};
 }
+/* ---------- Recompte anònim de rondes (GoatCounter) ----------
+   Només compta que s'ha iniciat o acabat una ronda quan s'entra amb l'enllaç dels alumnes
+   (no les proves del mestre). No s'envia cap nom, cap resposta ni cap verb. */
+function countEvent(name, title){
+  try{
+    if(fromLink && window.goatcounter && window.goatcounter.count)
+      window.goatcounter.count({path:name, title:title, event:true, no_session:true});
+  }catch(e){}
+}
 function startRound(list){
+  countEvent("ronda-iniciada", "Ronda iniciada");
   const verbs = list.map(k=>BY[k]).filter(Boolean);
   queue = (cfg.shuffle ? shuffle(verbs) : verbs).map(plan);
   idx = 0; answers = [];
@@ -808,6 +818,7 @@ function finish(){
   show("results");
   window.scrollTo(0,0);
   window._summary = {ok, total, pct};
+  countEvent("ronda-acabada", "Ronda acabada");
 }
 
 /* ---------- Còpia del resultat ---------- */
