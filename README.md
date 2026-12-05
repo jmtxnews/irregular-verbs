@@ -4,7 +4,7 @@
 
 Web per a practicar els verbs irregulars de l'anglés (infinitive, past simple i past participle) i la seua traducció. Està pensada perquè el professorat prepare rondes de preguntes i les comparteixca amb l'alumnat per mitjà d'un enllaç o d'un codi QR. Funciona en qualsevol navegador, també en mòbils i tauletes.
 
-Tota la web és un sol fitxer, `index.html`, sense instal·lacions ni servidor propi. No recull ni guarda cap dada de l'alumnat. Es publica gratis amb GitHub Pages.
+Tota la web és un sol fitxer, `index.html`, sense instal·lacions ni servidor propi. No recull ni guarda cap dada de l'alumnat; només hi ha un comptador de visites anònim (vegeu «Privacitat»). Es publica gratis amb GitHub Pages.
 
 ## Què fa
 
@@ -55,7 +55,9 @@ Al començament del codi d'`index.html`, dins del `<script>`, hi ha un bloc anom
 
 ## Privacitat
 
-Tot el funcionament és al navegador de cada persona. La web no envia cap resultat ni cap dada enlloc: ningú no ha d'escriure el seu nom ni cap sobrenom, i el professorat no rep res automàticament. Si es vol compartir com ha anat, es pot copiar el resultat des de l'última pantalla i enviar-lo pel canal que use el centre. L'única connexió externa és la dels tipus de lletra de Google Fonts; si no es poden carregar, la web utilitza les lletres per defecte del sistema.
+El test funciona al navegador de cada persona. La web no envia cap resultat ni cap resposta enlloc: ningú no ha d'escriure el seu nom ni cap sobrenom, i el professorat no rep res automàticament. Si es vol compartir com ha anat, es pot copiar el resultat des de l'última pantalla i enviar-lo pel canal que use el centre.
+
+L'única dada que es recull és el recompte anònim de visites, amb [GoatCounter](https://www.goatcounter.com/), un servei que, segons el seu proveïdor, no usa galetes ni identificadors personals. Només registra dades agregades, com la pàgina visitada, d'on ve la visita, el país, el navegador i la mida de la pantalla. Si no es vol, n'hi ha prou amb esborrar l'etiqueta `<script data-goatcounter=…>` del `<head>` d'`index.html`. L'altra connexió externa és la dels tipus de lletra de Google Fonts; si no es poden carregar, la web utilitza les lletres per defecte del sistema.
 
 ## Fitxers del repositori
 
@@ -77,7 +79,7 @@ Els codis QR es generen amb [qrcode-generator](https://github.com/kazuhikoarase/
 
 Web para practicar los verbos irregulares del inglés (infinitive, past simple y past participle) y su traducción. Está pensada para que el profesorado prepare rondas de preguntas y las comparta con el alumnado mediante un enlace o un código QR. Funciona en cualquier navegador, también en móviles y tabletas.
 
-Toda la web es un único archivo, `index.html`, sin instalaciones ni servidor propio. No recoge ni guarda ningún dato del alumnado. Se publica gratis con GitHub Pages.
+Toda la web es un único archivo, `index.html`, sin instalaciones ni servidor propio. No recoge ni guarda ningún dato del alumnado; solo hay un contador de visitas anónimo (véase «Privacidad»). Se publica gratis con GitHub Pages.
 
 ## Qué hace
 
@@ -128,7 +130,9 @@ Al principio del código de `index.html`, dentro del `<script>`, hay un bloque l
 
 ## Privacidad
 
-Todo el funcionamiento ocurre en el navegador de cada persona. La web no envía ningún resultado ni ningún dato a ningún sitio: nadie tiene que escribir su nombre ni ningún apodo, y el profesorado no recibe nada automáticamente. Si se quiere compartir cómo ha ido, se puede copiar el resultado desde la última pantalla y enviarlo por el canal que use el centro. La única conexión externa es la de las tipografías de Google Fonts; si no se pueden cargar, la web usa las fuentes por defecto del sistema.
+El test funciona en el navegador de cada persona. La web no envía ningún resultado ni ninguna respuesta a ningún sitio: nadie tiene que escribir su nombre ni ningún apodo, y el profesorado no recibe nada automáticamente. Si se quiere compartir cómo ha ido, se puede copiar el resultado desde la última pantalla y enviarlo por el canal que use el centro.
+
+El único dato que se recoge es el recuento anónimo de visitas, con [GoatCounter](https://www.goatcounter.com/), un servicio que, según su proveedor, no usa cookies ni identificadores personales. Solo registra datos agregados, como la página visitada, de dónde viene la visita, el país, el navegador y el tamaño de la pantalla. Si no se quiere, basta con borrar la etiqueta `<script data-goatcounter=…>` del `<head>` de `index.html`. La otra conexión externa es la de las tipografías de Google Fonts; si no se pueden cargar, la web usa las fuentes por defecto del sistema.
 
 ## Archivos del repositorio
 
@@ -150,7 +154,7 @@ Los códigos QR se generan con [qrcode-generator](https://github.com/kazuhikoara
 
 A web page for practising English irregular verbs (infinitive, past simple and past participle) and their translation. It is designed so that teachers can prepare rounds of questions and share them with their students through a link or a QR code. It works in any browser, including phones and tablets.
 
-The whole site is a single file, `index.html`, with nothing to install and no server of its own. It does not collect or store any student data. It can be published for free with GitHub Pages.
+The whole site is a single file, `index.html`, with nothing to install and no server of its own. It does not collect or store any student data; the only thing it has is an anonymous visit counter (see "Privacy"). It can be published for free with GitHub Pages.
 
 ## What it does
 
@@ -201,7 +205,9 @@ At the beginning of the code in `index.html`, inside the `<script>`, there is a 
 
 ## Privacy
 
-Everything runs in each person's own browser. The site does not send any result or data anywhere: nobody has to enter their name or a nickname, and teachers do not receive anything automatically. If someone wants to share how it went, they can copy the result from the last screen and send it through whatever channel the school uses. The only external connection is to Google Fonts for the typefaces; if they cannot be loaded, the site uses the system's default fonts.
+The test runs in each person's own browser. The site does not send any result or answer anywhere: nobody has to enter their name or a nickname, and teachers do not receive anything automatically. If someone wants to share how it went, they can copy the result from the last screen and send it through whatever channel the school uses.
+
+The only data collected is an anonymous visit count, using [GoatCounter](https://www.goatcounter.com/), a service that, according to its provider, uses no cookies or personal identifiers. It only records aggregated data, such as the page visited, where the visit came from, the country, the browser and the screen size. If this is not wanted, simply delete the `<script data-goatcounter=…>` tag from the `<head>` of `index.html`. The other external connection is to Google Fonts for the typefaces; if they cannot be loaded, the site uses the system's default fonts.
 
 ## Repository files
 
