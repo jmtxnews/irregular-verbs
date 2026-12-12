@@ -31,6 +31,9 @@ header.top h1{font-size:2rem;font-weight:800}
 #logo{height:52px;width:auto;max-width:160px;object-fit:contain;display:block}
 footer.credits{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;text-align:center}
 footer.credits a{color:var(--brand)}
+footer.credits p{margin:4px 0}
+.ghstar{display:inline-block;margin-left:6px;padding:2px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:700;color:var(--ink)}
+.ghstar:hover{border-color:var(--brand)}
 header.top p{margin:0;color:var(--muted)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
 .card + .card{margin-top:16px}
@@ -306,7 +309,11 @@ const SITE = {
   // Crèdits del peu de pàgina. Pots usar HTML senzill, per exemple enllaços:
   //   'Fet per Albert · <a href="https://exemple.com">el meu web</a>'
   // Deixa-ho en blanc ("") per a no mostrar el peu.
-  credits: `Material creat per A. Gisbert · <a href="#" onclick="this.href='mailto:'+['a.gisbert.a','gmail.com'].join('@');this.textContent=['a.gisbert.a','gmail.com'].join('@');this.onclick=null;return false;">Contacta amb mi</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="noopener">Llicència CC BY-NC-SA 4.0</a>`
+  credits: `
+    <p>Material creat per A. Gisbert · <a href="#" onclick="this.href='mailto:'+['a.gisbert.a','gmail.com'].join('@');this.textContent=['a.gisbert.a','gmail.com'].join('@');this.onclick=null;return false;">Contacta amb mi</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="noopener">Llicència CC BY-NC-SA 4.0</a></p>
+    <p>Codis QR amb <a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank" rel="noopener">qrcode-generator</a>. <a href="https://github.com/jmtxnews/irregular-verbs#privacitat" target="_blank" rel="noopener">Privacitat</a>.</p>
+    <p>Has trobat un error o tens algun suggeriment? Escriu-lo a <a href="https://github.com/jmtxnews/irregular-verbs/issues" target="_blank" rel="noopener">GitHub</a>. <a class="ghstar" href="https://github.com/jmtxnews/irregular-verbs" target="_blank" rel="noopener">★ Dóna-li una estrela</a></p>
+  `
 };
 
 /* ---------- Dades: infinitiu|past simple|past participle|català|castellà (alternatives amb "/") ---------- */
